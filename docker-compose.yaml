@@ -1,4 +1,4 @@
 include:
-  - ./go/docker-compose.yaml
-  - ./nestjs-api/docker-compose.yaml
-  - ./next-frontend/docker-compose.yaml
+  - ./service-go/docker-compose.yaml
+  - ./home-broker-api/docker-compose.yaml
+  - ./web-nextjs/docker-compose.yaml

@@ -1,52 +1,36 @@
-# Imersão Fullcycle 21 - Home broker
+# Home Broker
 
-![Imersão Full Stack && Full Cycle](https://events-fullcycle.s3.amazonaws.com/events-fullcycle/static/site/img/grupo_4417.png)
+[Leia em português](README.pt-BR.md) · [Run locally](docs/RUNNING.md)
 
-Participe gratuitamente: https://imersao.fullcycle.com.br/
+Home Broker is a stock-trading simulator built during Full Cycle Immersion 21. The project was built to learn how a trading interface, an HTTP API, and a matching engine work, and to gain hands-on experience with event-driven architecture, persistence, and real-time updates.
 
-## Requerimentos
+The web app lets you explore assets, view wallets and price charts, and submit buy and sell orders. The Go service models an order book and matches compatible orders in memory.
 
-Cada projeto tem seus próprios requerimentos, mas uma ferramenta é comum a todos: o Docker.
+![Animated overview of the web app, API, message broker, and matching engine](docs/home-broker-overview.gif)
 
-### Docker
+## Project structure
 
-Dependendo do seu sistema operacional, você tem 2 opções para instalar o Docker:
+| Directory | Responsibility |
+| --- | --- |
+| [`web-nextjs/`](web-nextjs/) | Next.js and React interface for wallets, assets, charts, and orders. |
+| [`home-broker-api/`](home-broker-api/) | NestJS HTTP API, MongoDB persistence, Socket.IO gateways, and Kafka integration. |
+| [`service-go/`](service-go/) | Go matching engine. The entry point is in `cmd/trade/`, the order book and matching rules are in `internal/market/`, and the broker adapters are in `internal/infra/kafka/`. |
+| [`kafka/`](kafka/) | Docker Compose configuration for Kafka, ZooKeeper, and Confluent Control Center. |
+| [`docs/`](docs/) | Local setup guide and animated project overview. |
 
-- [Docker Desktop] - Interface gráfica para gerenciar e usar o Docker.
-- [Docker Engine] - Apenas a engine do Docker, sem interface gráfica, chamado de Docker Nativo.
+## Technologies
 
-Se você tem 8GB ou menos de memória RAM, recomendamos o uso do Docker Engine, pois a interface gráfica do Docker Desktop + a execução dos containers pode consumir praticamente a memória da máquina, caso contrário usar o Docker Desktop é mais prático.
+| Technology | Role |
+| --- | --- |
+| Next.js, React, TypeScript | Render the web app and connect it to the API. NestJS also uses TypeScript. |
+| Tailwind CSS, Flowbite React | Style the interface and provide UI components. |
+| Zustand, Lightweight Charts | Manage client-side state and display price history. |
+| NestJS, Node.js | Serve the assets, wallets, and orders endpoints and run the simulation CLI. |
+| MongoDB, Mongoose | Store assets, price history, wallets, orders, and trades. |
+| Socket.IO | Push price and order updates from the API to connected browsers. |
+| Go | Run the in-memory order book using goroutines and channels. |
+| Kafka, ZooKeeper, Confluent Control Center | Transport order messages, coordinate the broker, and inspect topics. |
+| Docker Compose | Start the local infrastructure and the Go development container. |
 
-Se você quiser saber mais detalhes sobre isto, veja nosso vídeo [https://www.youtube.com/watch?v=99dCerRKO6s](https://www.youtube.com/watch?v=99dCerRKO6s).
+The API’s Kafka integration uses `input` and `output`. The Go engine uses `orders` and `processed_orders`. The setup guide explains what you can verify with the current configuration.
 
-Se você estiver no Windows, use o WSL 2. Veja nosso tutorial [https://github.com/codeedu/wsl2-docker-quickstart](https://github.com/codeedu/wsl2-docker-quickstart).
-
-## Rodar a aplicação
-
-Esta configuração permite rodar todas as aplicações de uma vez só, por isso não é necessário rodar o comando `docker-compose up` em cada diretório.
-
-> Aviso: Esta configuração costuma consumir muita memória RAM, então tenha pelo menos 8GB livre para rodar todos os containers. Você pode rodar cada aplicação separadamente usando Docker apenas quando necessário, veja o branch **main**.
-
-Rode o comando para levantar os containers:
-
-```bash
-docker compose up
-```
-
-Entre em cada **README.md** dos projetos para rodar os projetos. A ordem de execução é:
-
-2. [Golang](./go/README.md)
-1. [Nest.js](./nestjs-api/README.md)
-1. [Next.js](./next-frontend/README.md)
-
-## Links e material adicional
-
-- Como montar o melhor ambiente Dev no Windows, Linux e Mac com WSL [https://www.youtube.com/watch?v=O33trWxqVC4](https://www.youtube.com/watch?v=O33trWxqVC4)
-- Instalação do Node.js [https://nodejs.org/](https://nodejs.org/)
-- Docker [https://www.docker.com/](https://www.docker.com/)
-- Tutorial do WSL + Docker [https://github.com/codeedu/wsl2-docker-quickstart]
-- Minhas configurações do VSCode [https://github.com/argentinaluiz/my-vscode-settings](https://github.com/argentinaluiz/my-vscode-settings)
-
-## Arquitetura do projeto
-
-![alt text](./arquitetura_projeto.png)
